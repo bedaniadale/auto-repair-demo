@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Barlow', 'Segoe UI', Arial, sans-serif;
+  --font-head: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+
+  --color-floor: #eceeed;
+  --color-lane: #e1e4e2;
+  --color-line: #d2d7d4;
+  --color-edge: #7d8681;
+  --color-ink: #181c1a;
+  --color-soft: #4f5753;
+
+  --color-signal: #cf4200;
+  --color-signal-dark: #a83500;
+  --color-signal-soft: #fdece3;
+
+  --color-now: #a5123c;
+  --color-now-soft: #fbe6ec;
+  --color-soon: #744d00;
+  --color-soon-soft: #fdf0c8;
+  --color-good: #1a6538;
+  --color-good-soft: #dff2e6;
+
+  --radius-md: 5px;
+  --radius-lg: 7px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-floor);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  /* Long names and pasted text wrap instead of pushing the page sideways. */
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(24 28 26 / 0.55);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-line bg-white;
+  }
+
+  .field {
+    @apply block min-h-11 w-full rounded-md border border-edge bg-white px-3 py-2 text-base text-ink placeholder:text-soft;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-now outline outline-now;
+  }
+
+  .btn,
+  .btn-main,
+  .btn-plain,
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-4 py-2 text-base font-semibold whitespace-nowrap;
+  }
+
+  .btn-main {
+    @apply border-signal bg-signal text-white hover:border-signal-dark hover:bg-signal-dark;
+  }
+
+  .btn-plain {
+    @apply border-edge bg-white text-ink hover:bg-floor;
+  }
+
+  .btn-quiet {
+    @apply border-transparent bg-transparent px-3 text-ink hover:bg-lane;
+  }
+
+  :is(.btn, .btn-main, .btn-plain, .btn-quiet):disabled {
+    @apply cursor-not-allowed border-line bg-floor text-soft;
+  }
+
+  .link {
+    @apply font-semibold text-signal-dark underline underline-offset-3 hover:text-ink;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table th {
+    overflow-wrap: normal;
+    @apply border-b border-line px-4 py-3 text-left text-sm font-semibold text-soft;
+  }
+
+  .table td {
+    @apply border-b border-line px-4 py-3 align-middle;
+  }
+
+  .table td.text-right,
+  dd.text-right {
+    white-space: nowrap;
+  }
+
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-in {
+    animation: slide-in 0.18s ease-out;
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
